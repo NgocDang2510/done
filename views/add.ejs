@@ -1,0 +1,28 @@
+<h1>Thêm vé</h1>
+
+<form method="POST">
+  Event: <input name="eventName" /><br/>
+  Holder: <input name="holderName" /><br/>
+
+  Category:
+  <select name="category">
+    <option>Standard</option>
+    <option>VIP</option>
+    <option>VVIP</option>
+  </select><br/>
+
+  Quantity: <input type="number" name="quantity"/><br/>
+  Price: <input type="number" name="pricePerTicket"/><br/>
+  Date: <input type="date" name="eventDate"/><br/>
+
+  Status:
+  <select name="status">
+    <option>Available</option>
+    <option>SoldOut</option>
+  </select><br/>
+
+  Image URL:
+  <input name="imageUrl" placeholder="https://..." /><br/>
+
+  <button>Add</button>
+</form>

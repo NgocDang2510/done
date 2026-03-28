@@ -1,0 +1,28 @@
+<h1>Sửa vé</h1>
+
+<form method="POST">
+  Event: <input name="eventName" value="<%= ticket.eventName %>" /><br/>
+  Holder: <input name="holderName" value="<%= ticket.holderName %>" /><br/>
+
+  Category:
+  <select name="category">
+    <option <%= ticket.category==='Standard'?'selected':'' %>>Standard</option>
+    <option <%= ticket.category==='VIP'?'selected':'' %>>VIP</option>
+    <option <%= ticket.category==='VVIP'?'selected':'' %>>VVIP</option>
+  </select><br/>
+
+  Quantity: <input name="quantity" value="<%= ticket.quantity %>" /><br/>
+  Price: <input name="pricePerTicket" value="<%= ticket.pricePerTicket %>" /><br/>
+  Date: <input type="date" name="eventDate" value="<%= ticket.eventDate %>" /><br/>
+
+  Status:
+  <select name="status">
+    <option <%= ticket.status==='Available'?'selected':'' %>>Available</option>
+    <option <%= ticket.status==='SoldOut'?'selected':'' %>>SoldOut</option>
+  </select><br/>
+
+  Image URL:
+  <input name="imageUrl" value="<%= ticket.imageUrl %>" /><br/>
+
+  <button>Update</button>
+</form>

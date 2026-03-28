@@ -1,0 +1,49 @@
+<h1>Danh sách vé</h1>
+
+<form action="/search">
+  <input name="keyword" placeholder="Search..." />
+  <button>Tìm</button>
+</form>
+
+<a href="/add">Thêm vé</a>
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Event</th>
+    <th>Holder</th>
+    <th>Category</th>
+    <th>Quantity</th>
+    <th>Price</th>
+    <th>Status</th>
+    <th>Date</th>
+    <th>Created</th>
+    <th>Image</th>
+    <th>Action</th>
+  </tr>
+
+  <% tickets.forEach(t => { %>
+    <tr>
+      <td><%= t.ticketId %></td>
+      <td><%= t.eventName %></td>
+      <td><%= t.holderName %></td>
+      <td><%= t.category %></td>
+      <td><%= t.quantity %></td>
+      <td><%= t.pricePerTicket %></td>
+      <td><%= t.status %></td>
+      <td><%= t.eventDate %></td>
+      <td><%= t.createdAt %></td>
+      <td>
+        <% if (t.imageUrl) { %>
+          <img src="<%= t.imageUrl %>" width="100"/>
+        <% } else { %>
+          No image
+        <% } %>
+      </td>
+      <td>
+        <a href="/edit/<%= t.ticketId %>">Edit</a>
+        <a href="/delete/<%= t.ticketId %>">Delete</a>
+      </td>
+    </tr>
+  <% }) %>
+</table>
